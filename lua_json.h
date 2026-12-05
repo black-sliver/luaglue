@@ -81,12 +81,16 @@ static json lua_to_json(lua_State* L, const int n = -1, const int maxDepth = 100
     switch (lua_type(L, n)) {
         case LUA_TNUMBER:
             if (lua_isinteger(L, n))
-                return lua_tointeger(L, n);
-            return lua_tonumber(L, n);
+                j = lua_tointeger(L, n);
+            else
+                j = lua_tonumber(L, n);
+            break;
         case LUA_TSTRING:
-            return lua_tostring(L, n);
+            j = lua_tostring(L, n);
+            break;
         case LUA_TBOOLEAN:
-            return static_cast<bool>(lua_toboolean(L, n));
+            j = static_cast<bool>(lua_toboolean(L, n));
+            break;
         case LUA_TTABLE:
         {
             if (maxDepth == 1)
