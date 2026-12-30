@@ -13,6 +13,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579  # v2.2
         with:
           check_filenames: true
@@ -38,6 +40,8 @@ jobs:
           sudo apt-get install coreutils build-essential libgtest-dev nlohmann-json3-dev liblua${{ matrix.lua }}-dev
       - name: Checkout code
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Build and run tests
         run: |
           LUA_VERSION=lua${{ matrix.lua }} ./test/test.sh
