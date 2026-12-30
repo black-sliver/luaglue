@@ -29,8 +29,9 @@ jobs:
           - '5.2'
           - '5.3'
           - '5.4'
+          - '5.5'
         os:
-          - 'ubuntu-24.04'
+          - 'ubuntu-26.04'
 
     runs-on: ${{ matrix.os }}
     steps:
